@@ -36,6 +36,7 @@ fi
 "$PHP_BIN" artisan migrate --force
 "$PHP_BIN" artisan cache:clear
 "$PHP_BIN" -d memory_limit=512M artisan db:seed --class=CarCatalogSeeder --force
+"$PHP_BIN" artisan db:seed --class=CurrentNewsArticlesSeeder --force
 "$PHP_BIN" artisan storage:link --force
 "$PHP_BIN" artisan config:cache
 "$PHP_BIN" artisan route:cache

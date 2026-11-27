@@ -18,7 +18,17 @@ class Article extends Model
 
     public function getFeaturedImageUrlAttribute(): ?string
     {
-        return $this->featured_image_path ? '/blog/'.$this->slug.'/image?v='.substr(hash('sha256', $this->featured_image_path), 0, 12) : null;
+        if (! $this->featured_image_path) {
+            return null;
+        }
+
+        // Editorial illustrations bundled with the application are public assets;
+        // uploaded covers remain private-storage files served by the image route.
+        if (Str::startsWith($this->featured_image_path, 'public/')) {
+            return '/'.Str::after($this->featured_image_path, 'public/');
+        }
+
+        return '/blog/'.$this->slug.'/image?v='.substr(hash('sha256', $this->featured_image_path), 0, 12);
     }
 
     protected static function booted(): void

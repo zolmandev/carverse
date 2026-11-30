@@ -56,7 +56,7 @@ export function SpotlightCards({ posts }: { posts: BlogPost[] }) {
                 const isFeature = post.is_car_feature;
 
                 return (
-                    <Link className={`cv-feature-card${isFeature ? '' : 'cv-story-card'}`} href={`/blog/${post.slug}`} key={post.id}>
+                    <Link className={isFeature ? 'cv-feature-card' : 'cv-feature-card cv-story-card'} href={`/blog/${post.slug}`} key={post.id}>
                         <div className="cv-feature-visual">
                             {post.featured_image_url ? (
                                 <img src={post.featured_image_url} alt={post.featured_image_alt || ''} loading="lazy" />

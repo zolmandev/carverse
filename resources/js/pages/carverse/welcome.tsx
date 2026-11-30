@@ -1,24 +1,24 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, MapPin } from 'lucide-react';
 import type { BlogPost } from './blog';
-import { FeatureCards } from './car-features';
+import { SpotlightCards } from './car-features';
 import './culture.css';
 import EventBanner, { BannerEvent } from './event-banner';
 import './landing-glass.css';
 import LandingLeaderboard, { LandingRacing } from './landing-leaderboard';
 import PublicHeader from './public-header';
-import { Badge, date, dateTime } from './ui';
+import { Badge, date } from './ui';
 import './workspace.css';
 export default function Welcome({
     posts = [],
     upcomingEvents = [],
     racing,
-    featuredCars = [],
+    spotlight = [],
 }: {
     posts?: BlogPost[];
     upcomingEvents?: BannerEvent[];
     racing: LandingRacing;
-    featuredCars?: BlogPost[];
+    spotlight?: BlogPost[];
 }) {
     return (
         <div className="cv-public cv-landing-glass cv-culture">
@@ -64,14 +64,14 @@ export default function Welcome({
                             <div>
                                 <p className="cv-culture-kicker">IN THE SPOTLIGHT</p>
                                 <h2 id="home-builds-title">
-                                    Car features<span>.</span>
+                                    Features &amp; stories<span>.</span>
                                 </h2>
                             </div>
-                            <Link href="/features" className="cv-link">
-                                All builds <ArrowUpRight size={16} />
+                            <Link href="/blog" className="cv-link">
+                                Explore all <ArrowUpRight size={16} />
                             </Link>
                         </div>
-                        <FeatureCards features={featuredCars} />
+                        <SpotlightCards posts={spotlight} />
                     </section>
                 </div>
                 <aside className="cv-landing-events" aria-labelledby="landing-events-title">

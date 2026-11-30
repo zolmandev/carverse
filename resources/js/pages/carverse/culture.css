@@ -296,6 +296,21 @@
     font-size: 7px;
     letter-spacing: 1px;
 }
+.cv-story-type {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: #171b22d9;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.cv-story-card .cv-feature-visual {
+    background: linear-gradient(145deg, #3b3140, #1e242d);
+}
 .cv-feature-copy > p:first-child {
     color: #a52c35;
     font-size: 8px;

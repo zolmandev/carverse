@@ -311,6 +311,9 @@
 .cv-story-card .cv-feature-visual {
     background: linear-gradient(145deg, #3b3140, #1e242d);
 }
+.cv-landing-primary .cv-story-card {
+    background: #fff;
+}
 .cv-feature-copy > p:first-child {
     color: #a52c35;
     font-size: 8px;
